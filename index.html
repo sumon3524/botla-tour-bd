@@ -4,24 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>BOTLA TOUR</title>
-    
+
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <!-- SweetAlert2 -->
     <link href="https://cdn.jsdelivr.net/npm/@sweetalert2/theme-material-ui/material-ui.min.css" rel="stylesheet">
-    
+
     <style>
-        /* ========================================
-           ROOT VARIABLES — Light Theme (Screenshot Style)
-           ======================================== */
         :root {
-            --bg-body: #e3ebfa; /* হালকা নীল ব্যাকগ্রাউন্ড */
-            --bg-card: #ffffff; /* সাদা কার্ড */
+            --bg-body: #e3ebfa;
+            --bg-card: #ffffff;
             --text-dark: #111827;
             --text-gray: #6b7280;
-            --primary: #0f766e; /* ডার্ক টিল/গ্রিন (বাটন কালার) */
+            --primary: #0f766e;
             --primary-light: #ccfbf1;
             --accent-purple: #7c3aed;
             --accent-red: #ef4444;
@@ -32,9 +29,6 @@
             --transition: all 0.3s ease;
         }
 
-        /* ========================================
-           RESET & BASE
-           ======================================== */
         * {
             margin: 0;
             padding: 0;
@@ -51,9 +45,6 @@
             overflow-x: hidden;
         }
 
-        /* ========================================
-           ANIMATIONS
-           ======================================== */
         @keyframes fadeUp {
             from { opacity: 0; transform: translateY(15px); }
             to { opacity: 1; transform: translateY(0); }
@@ -61,9 +52,6 @@
         .animate-fade-up { opacity: 0; animation: fadeUp 0.4s ease forwards; }
         .delay-1 { animation-delay: 0.05s; }
 
-        /* ========================================
-           SPLASH SCREEN
-           ======================================== */
         #app-splash {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: var(--bg-card); z-index: 10000;
@@ -82,9 +70,6 @@
         .splash-loader { width: 150px; height: 4px; background: var(--bg-card); border-radius: 10px; overflow: hidden; }
         .splash-loader-fill { height: 100%; width: 0%; background: var(--primary); border-radius: 10px; transition: width 0.15s linear; }
 
-        /* ========================================
-           GLOBAL LOADER
-           ======================================== */
         #global-loader {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: rgba(255,255,255,0.8); z-index: 9999;
@@ -95,9 +80,6 @@
         @keyframes spin { 100% { transform: rotate(360deg); } }
         .loader-text { font-size: 14px; color: var(--text-gray); font-weight: 600; }
 
-        /* ========================================
-           APP HEADER
-           ======================================== */
         .app-header {
             display: flex; align-items: center; justify-content: space-between;
             padding: 16px 0 20px 0;
@@ -109,24 +91,26 @@
             font-size: 18px; font-weight: 900; color: #fff; overflow: hidden;
         }
         .brand-name { font-size: 20px; font-weight: 800; letter-spacing: 0.3px; color: var(--text-dark); }
-        .header-actions { display: flex; align-items: center; gap: 12px; }
+        .header-actions { display: flex; align-items: center; gap: 8px; }
+        .header-balance-pill {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 8px 12px; border-radius: 999px;
+            background: var(--bg-card); border: 1px solid var(--border-color);
+            color: var(--text-dark); font-size: 13px; font-weight: 800; cursor: pointer;
+        }
         .header-btn {
             width: 40px; height: 40px; border-radius: 50%;
             background: transparent; border: none; color: var(--text-dark);
             display: flex; align-items: center; justify-content: center;
             font-size: 20px; cursor: pointer;
         }
-        .header-btn .badge-dot { position: absolute; top: 8px; right: 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent-red); }
         body.sub-page .app-header { display: none; }
 
-        /* ========================================
-           NOTICE BAR
-           ======================================== */
         .notice-bar {
             background: var(--bg-card); border-radius: var(--radius-sm);
             padding: 10px 14px; margin-bottom: 20px;
             display: flex; align-items: center; gap: 12px;
-            box-shadow: var(--shadow); overflow: hidden;
+            box-shadow: var(--shadow); overflow: hidden; cursor: pointer;
         }
         .notice-bar .pill {
             background: var(--primary-light); color: var(--primary);
@@ -140,9 +124,6 @@
         }
         @keyframes marqueeScroll { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
 
-        /* ========================================
-           AUTH VIEW
-           ======================================== */
         #auth-view {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: var(--bg-body); z-index: 5000;
@@ -153,7 +134,7 @@
         .auth-title { font-size: 28px; font-weight: 800; text-align: center; color: var(--text-dark); margin-bottom: 8px;}
         .auth-subtitle { font-size: 14px; color: var(--text-gray); text-align: center; margin-bottom: 30px;}
         .auth-card { background: var(--bg-card); border-radius: var(--radius-card); padding: 24px 20px; box-shadow: var(--shadow); }
-        
+
         .auth-tabs { display: flex; gap: 10px; margin-bottom: 24px; background: var(--bg-card); border-radius: var(--radius-sm); padding: 4px; }
         .auth-tab { flex: 1; padding: 12px; text-align: center; font-size: 14px; font-weight: 700; color: var(--text-gray); border: none; background: none; border-radius: 10px; cursor: pointer; transition: var(--transition); }
         .auth-tab.active { background: var(--bg-card); color: var(--text-dark); box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
@@ -163,22 +144,18 @@
 
         .form-group { margin-bottom: 16px; }
         .form-group label { display: block; font-size: 12px; font-weight: 600; color: var(--text-gray); margin-bottom: 6px; }
-        .form-group input { width: 100%; padding: 14px 16px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-sm); color: var(--text-dark); font-size: 14px; outline: none; }
-        .form-group input:focus { border-color: var(--primary); background: var(--bg-card); }
+        .form-group input, .form-group select { width: 100%; padding: 14px 16px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-sm); color: var(--text-dark); font-size: 14px; outline: none; }
+        .form-group input:focus, .form-group select:focus { border-color: var(--primary); background: var(--bg-card); }
         .auth-checkbox-row { display: flex; align-items: center; gap: 10px; margin: 10px 0 20px; font-size: 12px; color: var(--text-gray); }
+        .forgot-pass-row { display: flex; justify-content: flex-end; margin: -6px 0 14px; }
+        .btn-forgot { background: none; border: none; color: var(--primary); font-size: 12px; font-weight: 700; cursor: pointer; padding: 2px 0; text-decoration: underline; }
         .btn-auth { width: 100%; padding: 16px; background: var(--primary); border: none; border-radius: var(--radius-sm); color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; }
-        
-        /* ========================================
-           MAIN CONTENT
-           ======================================== */
+
         #main-content { display: none; }
         #main-content.show { display: block; }
         .app-section { display: none; animation: fadeUp 0.4s ease forwards; }
         .app-section.active { display: block; }
 
-        /* ========================================
-           HOME - SLIDER & CATEGORIES
-           ======================================== */
         .slider-container { width: 100%; aspect-ratio: 2.1/1; border-radius: var(--radius-card); overflow: hidden; position: relative; background: var(--bg-card); margin-bottom: 0; box-shadow: var(--shadow); }
         .slider-wrapper { display: flex; width: 100%; height: 100%; transition: transform 0.6s ease; }
         .slide { min-width: 100%; height: 100%; }
@@ -189,7 +166,8 @@
 
         .section-header-custom { display: flex; justify-content: space-between; align-items: center; margin: 20px 0 14px 0; }
         .section-title-custom { font-size: 16px; font-weight: 600; color: var(--text-dark); }
-        
+        .section-action-btn { background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-dark); padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; }
+
         .category-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
         .cat-card { background: var(--bg-card); border-radius: var(--radius-card); overflow: hidden; padding: 12px; box-shadow: var(--shadow); cursor: pointer; }
         .cat-card-img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 12px; }
@@ -197,15 +175,12 @@
         .cat-card-title { font-weight: 700; font-size: 15px; color: var(--text-dark); }
         .cat-card-count { font-size: 12px; color: var(--text-gray); font-weight: 500; margin-top: 2px; }
 
-        /* ========================================
-           PROFILE HEADER & MENU
-           ======================================== */
         .profile-header-bg { padding: 20px 0; text-align: center; margin-bottom: 10px; }
         .profile-avatar-box { width: 70px; height: 70px; border-radius: 50%; margin: 0 auto 10px; overflow: hidden; background: var(--bg-card); box-shadow: var(--shadow); }
         .profile-avatar-box img { width: 100%; height: 100%; object-fit: cover; }
         .profile-name { font-size: 18px; font-weight: 800; color: var(--text-dark); }
         .profile-email { font-size: 13px; color: var(--text-gray); margin-bottom: 15px;}
-        
+
         .profile-quick-actions { display: flex; justify-content: space-around; padding: 12px; background: var(--bg-card); border-radius: 20px; margin-bottom: 20px; box-shadow: var(--shadow); }
         .p-qa-btn { display: flex; flex-direction: column; align-items: center; gap: 6px; background: none; border: none; color: var(--text-gray); font-size: 11px; font-weight: 600; cursor: pointer; }
         .p-qa-btn i { font-size: 18px; color: var(--text-dark); }
@@ -217,9 +192,14 @@
         .menu-item .menu-text { flex: 1; text-align: left; }
         .menu-item .chevron { color: #9ca3af; font-size: 12px; }
 
-        /* ========================================
-           MATCH CARDS (Screenshot Style)
-           ======================================== */
+        .leaderboard-row { display: flex; align-items: center; justify-content: space-between; background: var(--bg-card); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; border: 1px solid var(--border-color); }
+        .leaderboard-left { display: flex; align-items: center; gap: 12px; }
+        .rank-badge { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px; background: var(--bg-body); color: var(--text-dark); }
+        .rank-1 { background: #f59e0b; color: #111827; }
+        .rank-2 { background: #cbd5e1; color: #111827; }
+        .rank-3 { background: #d97706; color: #fff; }
+        .leaderboard-avatar { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; }
+
         .match-card { background: var(--bg-card); border-radius: var(--radius-card); overflow: hidden; margin-bottom: 20px; padding: 0; box-shadow: var(--shadow); cursor: pointer; }
         .banner-box { position: relative; width: 100%; height: 180px; }
         .banner-box img { width: 100%; height: 100%; object-fit: cover; }
@@ -248,21 +228,15 @@
         .btn-join-main { background: #0f766e; color: #fff; padding: 12px 24px; border: none; border-radius: 20px; font-weight: 600; font-size: 14px; cursor: pointer; width: 100%; }
         .btn-join-main.disabled { background: #9ca3af; }
         .btn-join-main.result-btn { background: var(--bg-card); color: var(--text-dark); }
-        
+
         .bottom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 16px 16px 16px; }
         .btn-bottom { background: var(--bg-card); border: 1px solid var(--border-color); padding: 10px; border-radius: 12px; font-size: 12px; font-weight: 600; color: var(--text-gray); display: flex; align-items: center; justify-content: center; gap: 6px; }
         .btn-bottom:first-child { background: var(--bg-card); border-color: var(--border-color,#27304f); color: var(--text-dark); }
 
-        /* ========================================
-           MATCH TABS
-           ======================================== */
         .match-tabs-container { display: flex; gap: 10px; margin: 0 0 16px 0; }
         .m-tab { flex: 1; padding: 12px; text-align: center; font-size: 14px; font-weight: 600; color: var(--text-gray); border: none; background: var(--bg-card); border-radius: 20px; cursor: pointer; }
         .m-tab.active { background: #0f766e; color: #fff; }
 
-        /* ========================================
-           WALLET & SUB PAGES (Light Theme)
-           ======================================== */
         .wallet-gradient-card { background: #0f766e; border-radius: var(--radius-card); padding: 24px; color: #fff; margin-bottom: 20px; box-shadow: var(--shadow); }
         .wg-label { font-size: 12px; opacity: 0.8; }
         .wg-balance { font-size: 32px; font-weight: 800; margin-top: 5px; }
@@ -285,54 +259,46 @@
         .am-box { background: var(--bg-card); border-radius: var(--radius-card); padding: 20px; margin-bottom: 16px; box-shadow: var(--shadow); }
         .am-input { width: 100%; padding: 14px 16px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; color: var(--text-dark); font-size: 14px; outline: none; margin-bottom: 16px; }
         .am-verify-btn { width: 100%; padding: 16px; background: #0f766e; color: #fff; border: none; border-radius: 16px; font-size: 16px; font-weight: 700; cursor: pointer; }
-        
+
         .wd-input-group { display: flex; align-items: center; gap: 12px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 4px 14px; margin-bottom: 14px; }
         .wd-input-group input { flex: 1; padding: 14px 0; background: transparent; border: none; color: var(--text-dark); font-size: 14px; outline: none; }
         .wd-submit-btn { width: 100%; padding: 16px; background: #10b981; color: #fff; border: none; border-radius: 16px; font-size: 16px; font-weight: 700; cursor: pointer; }
 
-        /* History / Empty msg */
+        .gift-option-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+        .gift-opt-btn { padding: 12px 8px; border-radius: 12px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-gray); font-size: 13px; font-weight: 700; cursor: pointer; }
+        .gift-opt-btn.active { background: #ff7a1a; color: #111827; border-color: #ff7a1a; }
+
         .history-card { background: var(--bg-card); border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; box-shadow: var(--shadow); border-left: 4px solid var(--primary); }
         .hc-title { font-weight: 700; font-size: 14px; color: var(--text-dark); }
         .hc-date { font-size: 11px; color: var(--text-gray); }
         .hc-amount { font-size: 13px; font-weight: 700; color: var(--text-dark); margin-top: 4px; }
         .empty-msg { text-align: center; padding: 40px 20px; color: var(--text-gray); font-weight: 500; font-size: 14px; }
 
-        /* ========================================
-           JOIN MATCH PAGE (Screenshot 1)
-           ======================================== */
         .join-card { background: var(--bg-card); border-radius: var(--radius-card); padding: 20px; margin: 0 0 20px 0; box-shadow: var(--shadow); }
         .join-match-title { font-size: 20px; font-weight: 800; color: var(--text-dark); margin-bottom: 4px; }
         .join-meta { font-size: 13px; color: var(--text-gray); margin-bottom: 16px; }
-        .join-warning { border: 1px solid var(--border-color,#27304f); background: var(--bg-card); color: #b45309; font-size: 13px; font-weight: 600; text-align: center; padding: 12px; border-radius: 12px; margin-bottom: 16px; }
-        .join-badge { background: var(--bg-card); color: #7c3aed; padding: 6px 24px; border-radius: 20px; font-weight: 700; font-size: 14px; display: inline-block; }
-        .join-badge-container { text-align: center; margin-bottom: 16px; }
         .join-input { width: 100%; padding: 14px 16px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; color: var(--text-dark); font-size: 14px; outline: none; margin-bottom: 12px; }
         .join-btn-full { position: fixed; bottom: 20px; left: 5%; width: 90%; padding: 16px; background: #0f766e; color: #fff; border: none; border-radius: 16px; font-size: 18px; font-weight: 800; cursor: pointer; z-index: 100; }
 
-        /* ========================================
-           BACK NAV & BOTTOM NAV
-           ======================================== */
         .back-nav { display: flex; align-items: center; gap: 12px; padding: 16px 0 20px 0; font-size: 16px; font-weight: 700; color: var(--text-dark); cursor: pointer; border: none; background: none; width: 100%; }
-        
+
         .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 9999; background: var(--bg-card); border-top: 1px solid var(--border-color); padding: 10px 0 env(safe-area-inset-bottom, 10px) 0; box-shadow: 0 -4px 12px rgba(0,0,0,0.05); }
         .bottom-nav.hidden { display: none; }
-        .nav-items { display: flex; justify-content: space-around; max-width: 430px; margin: 0 auto; padding: 0 8px; }
+        .nav-items { display: flex; justify-content: space-around; max-width: 480px; margin: 0 auto; padding: 0 8px; }
         .nav-item { display: flex; flex-direction: column; align-items: center; color: #9ca3af; font-size: 11px; font-weight: 600; gap: 4px; background: none; border: none; cursor: pointer; }
-        .nav-item i { font-size: 22px; }
+        .nav-item i { font-size: 20px; }
         .nav-item.active { color: var(--text-dark); }
         .nav-item.active i { color: var(--text-dark); }
 
-        /* Modal & Misc */
         .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 3000; display: none; align-items: center; justify-content: center; padding: 20px; }
         .modal.active { display: flex; }
         .modal-box { background: var(--bg-card); border-radius: var(--radius-card); max-width: 380px; width: 100%; padding: 24px; animation: fadeUp 0.3s ease forwards; position: relative;}
         .popup-title { font-size: 18px; font-weight: 800; color: var(--text-dark); }
         .popup-close-btn { position: absolute; top: 15px; right: 15px; width: 30px; height: 30px; background: var(--bg-card); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text-dark); font-weight: 700; }
-        .am-copy-btn { background: var(--bg-card); color: var(--text-dark); border: none; border-radius: 6px; padding: 4px 12px; font-size: 11px; font-weight: 600; cursor: pointer; }
+        .am-copy-btn { background: var(--bg-card); color: var(--text-dark); border: 1px solid var(--border-color); border-radius: 6px; padding: 6px 12px; font-size: 11px; font-weight: 700; cursor: pointer; }
         .footer-credit { text-align: center; padding: 30px 0 10px 0; opacity: 0.7; }
         .footer-credit .dev-name { font-size: 13px; font-weight: 600; color: var(--text-dark); }
-        
-        /* SweetAlert2 Overrides */
+
         .swal2-popup { background: var(--bg-card) !important; border-radius: 20px !important; color: var(--text-dark) !important; font-family: 'Outfit', sans-serif !important;}
         .swal2-title, .swal2-html-container { color: var(--text-dark) !important; }
         .swal2-confirm { background: #0f766e !important; border-radius: 12px !important; font-weight: 700 !important; }
@@ -343,49 +309,46 @@
             .category-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; }
         }
     </style>
-<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Inter:wght@400;500;700&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
-<style>:root{--bg-body:#0b1020;--bg-card:#151c33;--text-dark:#eef1fb;--text-gray:#939dbd;--primary:#ff7a1a;--primary-light:#2b2145;--accent-purple:#7657ff;--border-color:#27304f;--border:#27304f;--info:#2f9bff;--shadow:0 8px 20px #0005;color-scheme:dark}
-body,button,input,select,textarea{font-family:Inter,'Hind Siliguri',sans-serif!important}
-body{background:var(--bg-body)!important;color:var(--text-dark)}
-h1,h2,h3,.brand-name,.admin-logo,.banner-title,.cat-card-title,.section-title-custom,.fc-title,.wg-balance{font-family:Rajdhani,'Hind Siliguri',sans-serif!important}
-input,select,textarea{background:#0f1529!important;color:#eef1fb!important;border-color:#27304f!important}
-.swal2-popup{background:#151c33!important;color:#eef1fb!important}.swal2-title,.swal2-html-container{color:#eef1fb!important}
-@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition:none!important}}
-.app-header,.auth-card,.bottom-nav,.cat-card,.match-card,.menu-item,.history-card,.join-card,.modal-box,.method-card,.am-box,.notice-bar,.p-qa-btn,.header-btn,.m-tab,.profile-quick-actions,.wallet-stat,.btn-bottom,.stat-item,.back-nav{background:var(--bg-card)!important;color:var(--text-dark);border:1px solid #27304f!important}
-.m-tab.active,.auth-tab.active,.btn-join-main,.btn-auth,.join-btn-full,.wd-submit-btn,.am-verify-btn,.method-card.active{background:#ff7a1a!important;color:var(--text-dark)!important}
-.btn-join-main.disabled{opacity:.5}
-.cat-card,.match-card{transition:transform .2s,border-color .2s}.cat-card:hover,.match-card:hover{transform:translateY(-4px);border-color:#ff7a1a!important}
-.wallet-gradient-card,.profile-header-bg{background:linear-gradient(120deg,#241a5e,#7657ff)!important}
-.app-section.active{animation:pg .3s ease}@keyframes pg{from{opacity:0}}</style>
-<style>
-.swal2-popup input,.swal2-popup select{color-scheme:dark}
-.btn-join-main,.btn-auth,.join-btn-full,.wd-submit-btn,.am-verify-btn{border-color:transparent!important}
-.nav-item.active,.nav-item.active i,.nav-item.active span{color:#ff7a1a!important}
-::placeholder{color:#737d9f!important}
-</style>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Inter:wght@400;500;700&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root{--bg-body:#0b1020;--bg-card:#151c33;--text-dark:#eef1fb;--text-gray:#939dbd;--primary:#ff7a1a;--primary-light:#2b2145;--accent-purple:#7657ff;--border-color:#27304f;--border:#27304f;--info:#2f9bff;--shadow:0 8px 20px #0005;color-scheme:dark}
+        body,button,input,select,textarea{font-family:Inter,'Hind Siliguri',sans-serif!important}
+        body{background:var(--bg-body)!important;color:var(--text-dark)}
+        h1,h2,h3,.brand-name,.admin-logo,.banner-title,.cat-card-title,.section-title-custom,.fc-title,.wg-balance{font-family:Rajdhani,'Hind Siliguri',sans-serif!important}
+        input,select,textarea{background:#0f1529!important;color:#eef1fb!important;border-color:#27304f!important}
+        .swal2-popup{background:#151c33!important;color:#eef1fb!important}.swal2-title,.swal2-html-container{color:#eef1fb!important}
+        @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition:none!important}}
+        .app-header,.auth-card,.bottom-nav,.cat-card,.match-card,.menu-item,.history-card,.join-card,.modal-box,.method-card,.am-box,.notice-bar,.p-qa-btn,.header-btn,.m-tab,.profile-quick-actions,.wallet-stat,.btn-bottom,.stat-item,.back-nav,.header-balance-pill,.section-action-btn,.gift-opt-btn{background:var(--bg-card)!important;color:var(--text-dark);border:1px solid #27304f!important}
+        .m-tab.active,.auth-tab.active,.btn-join-main,.btn-auth,.join-btn-full,.wd-submit-btn,.am-verify-btn,.method-card.active,.gift-opt-btn.active{background:#ff7a1a!important;color:#111827!important}
+        .btn-join-main.disabled{opacity:.5}
+        .cat-card,.match-card{transition:transform .2s,border-color .2s}.cat-card:hover,.match-card:hover{transform:translateY(-4px);border-color:#ff7a1a!important}
+        .wallet-gradient-card,.profile-header-bg{background:linear-gradient(120deg,#241a5e,#7657ff)!important}
+        .app-section.active{animation:pg .3s ease}@keyframes pg{from{opacity:0}}
+        .swal2-popup input,.swal2-popup select{color-scheme:dark}
+        .btn-join-main,.btn-auth,.join-btn-full,.wd-submit-btn,.am-verify-btn{border-color:transparent!important}
+        .nav-item.active,.nav-item.active i,.nav-item.active span{color:#ff7a1a!important}
+        ::placeholder{color:#737d9f!important}
+        .btn-forgot{color:#ff7a1a!important}
+    </style>
 </head>
 <body>
 
-    <!-- SPLASH SCREEN -->
     <div id="app-splash">
         <div class="splash-logo-box">
             <img id="splash-logo" src="https://i.postimg.cc/c1RgvrWr/file-000000006528921183cce9dda0fd5ab9.png" alt="Logo">
         </div>
         <div class="splash-app-name" id="splash-app-name">BOTLA TOUR </div>
         <div class="splash-sub">The Ultimate Battle Tour</div>
-        
         <div class="splash-loader">
             <div class="splash-loader-fill" id="splash-progress"></div>
         </div>
     </div>
 
-    <!-- GLOBAL LOADER -->
     <div id="global-loader">
         <div class="spinner"></div>
         <div class="loader-text">Processing...</div>
     </div>
 
-    <!-- AUTH VIEW -->
     <div id="auth-view">
         <div class="auth-container">
             <div id="login-container" style="display:flex; flex-direction:column;">
@@ -393,25 +356,28 @@ input,select,textarea{background:#0f1529!important;color:#eef1fb!important;borde
                 <div class="auth-subtitle">Sign in to your account</div>
                 <div class="auth-card">
                     <div class="auth-tabs">
-                        <button class="auth-tab active" onclick="window.toggleAuthMode('login')">Login</button>
-                        <button class="auth-tab" onclick="window.toggleAuthMode('register')">Register</button>
+                        <button type="button" class="auth-tab active" onclick="window.toggleAuthMode('login')">Login</button>
+                        <button type="button" class="auth-tab" onclick="window.toggleAuthMode('register')">Register</button>
                     </div>
                     <form id="loginForm" class="auth-form active" onsubmit="window.emailLogin(); return false;">
                         <div class="form-group"><label>Email Address</label><input type="email" id="login-email" placeholder="your@email.com" required></div>
                         <div class="form-group"><label>Password</label><input type="password" id="login-pass" placeholder="Enter password" required></div>
+                        <div class="forgot-pass-row">
+                            <button type="button" class="btn-forgot" onclick="window.forgotPassword()">Forget Password?</button>
+                        </div>
                         <div class="auth-checkbox-row"><input type="checkbox" checked><span>I agree to Terms</span></div>
                         <button type="submit" class="btn-auth">Sign In</button>
                     </form>
                 </div>
             </div>
-            
+
             <div id="register-container" style="display:none; flex-direction:column;">
                 <div class="auth-title">Let's Start</div>
                 <div class="auth-subtitle">Create an account</div>
                 <div class="auth-card">
                     <div class="auth-tabs">
-                        <button class="auth-tab" onclick="window.toggleAuthMode('login')">Login</button>
-                        <button class="auth-tab active" onclick="window.toggleAuthMode('register')">Register</button>
+                        <button type="button" class="auth-tab" onclick="window.toggleAuthMode('login')">Login</button>
+                        <button type="button" class="auth-tab active" onclick="window.toggleAuthMode('register')">Register</button>
                     </div>
                     <form id="registerForm" class="auth-form active" onsubmit="window.emailRegister(); return false;">
                         <div class="form-group"><label>Full Name</label><input type="text" id="reg-username" placeholder="Your name" required></div>
@@ -425,16 +391,17 @@ input,select,textarea{background:#0f1529!important;color:#eef1fb!important;borde
         </div>
     </div>
 
-    <!-- MAIN CONTENT -->
     <div id="main-content">
-        
-        <!-- HEADER -->
         <header class="app-header animate-fade-up delay-1">
             <div class="brand-section">
                 <div class="brand-logo">IT</div>
                 <span class="brand-name">BOTLA TOUR </span>
             </div>
             <div class="header-actions">
+                <button class="header-balance-pill" onclick="window.navigateSub('wallet')" title="My Wallet">
+                    <i class="fa-solid fa-wallet"></i>
+                    <span>৳ <span id="home-balance-display">0.00</span></span>
+                </button>
                 <button class="header-btn" onclick="window.navigateSub('notifications')">
                     <i class="fa-regular fa-bell"></i>
                 </button>
@@ -444,9 +411,8 @@ input,select,textarea{background:#0f1529!important;color:#eef1fb!important;borde
             </div>
         </header>
 
-        <!-- HOME VIEW -->
         <section id="tab-home-view" class="app-section active">
-            <div class="notice-bar animate-fade-up delay-1">
+            <div class="notice-bar animate-fade-up delay-1" onclick="window.navigateSub('notifications')">
                 <div class="pill"><i class="fa-solid fa-bullhorn"></i> Notice</div>
                 <div class="marquee">
                     <span id="dynamic-notice">🏆 Welcome to BOTLA TOUR ! Join matches and win big prizes.</span>
@@ -460,12 +426,23 @@ input,select,textarea{background:#0f1529!important;color:#eef1fb!important;borde
 
             <div class="section-header-custom">
                 <h2 class="section-title-custom">Choose Your Game</h2>
+                <button class="section-action-btn" onclick="window.showTab('leaderboard')">
+                    <i class="fa-solid fa-trophy"></i> Leaderboard
+                </button>
             </div>
 
             <div id="dynamic-category-list" class="category-grid"></div>
         </section>
 
-        <!-- MY MATCHES VIEW -->
+        <section id="tab-leaderboard-view" class="app-section">
+            <div style="padding:16px 0;">
+                <div style="font-size:18px; font-weight:800; margin-bottom:14px; color:var(--text-dark);">
+                    <i class="fa-solid fa-trophy" style="color:#f59e0b; margin-right:6px;"></i> Top Players Leaderboard
+                </div>
+                <div id="leaderboard-list"></div>
+            </div>
+        </section>
+
         <section id="tab-mymatches-view" class="app-section">
             <div style="padding:16px 0;">
                 <div style="font-size:18px; font-weight:800; margin-bottom:16px; color:var(--text-dark);">My Matches</div>
@@ -473,7 +450,6 @@ input,select,textarea{background:#0f1529!important;color:#eef1fb!important;borde
             </div>
         </section>
 
-        <!-- PROFILE VIEW -->
         <section id="tab-profile-view" class="app-section">
             <div class="profile-header-bg">
                 <div class="profile-avatar-box">
@@ -481,12 +457,13 @@ input,select,textarea{background:#0f1529!important;color:#eef1fb!important;borde
                 </div>
                 <div class="profile-name" id="profile-name">Guest User</div>
                 <div class="profile-email" id="profile-email">Please login to continue</div>
+                <div style="font-size:12px; color:#eef1fb; opacity:0.9;">ID Code: <b id="profile-id-code">--</b></div>
             </div>
 
             <div class="profile-quick-actions">
                 <button class="p-qa-btn" onclick="window.navigateSub('add-money')"><i class="fa-solid fa-arrow-down"></i> Deposit</button>
                 <button class="p-qa-btn" onclick="window.navigateSub('withdraw')"><i class="fa-solid fa-arrow-up"></i> Withdraw</button>
-                <button class="p-qa-btn" onclick="window.navigateSub('refer')"><i class="fa-solid fa-gift"></i> Gift</button>
+                <button class="p-qa-btn" onclick="window.navigateSub('gift')"><i class="fa-solid fa-gift"></i> Gift</button>
                 <button class="p-qa-btn" onclick="window.navigateSub('history')"><i class="fa-solid fa-clock-rotate-left"></i> History</button>
             </div>
 
@@ -506,6 +483,16 @@ input,select,textarea{background:#0f1529!important;color:#eef1fb!important;borde
                     <span class="menu-text">Refer & Earn</span>
                     <i class="fa-solid fa-chevron-right chevron"></i>
                 </button>
+                <button class="menu-item" onclick="window.navigateSub('gift')">
+                    <div class="icon-wrap"><i class="fa-solid fa-gift"></i></div>
+                    <span class="menu-text">Gift Center (Sent / Create / Redeem)</span>
+                    <i class="fa-solid fa-chevron-right chevron"></i>
+                </button>
+                <button class="menu-item" onclick="window.navigateSub('notifications')">
+                    <div class="icon-wrap"><i class="fa-regular fa-bell"></i></div>
+                    <span class="menu-text">Notice & Notifications</span>
+                    <i class="fa-solid fa-chevron-right chevron"></i>
+                </button>
                 <button class="menu-item" onclick="window.openSupport()">
                     <div class="icon-wrap"><i class="fa-solid fa-headset"></i></div>
                     <span class="menu-text">Supports</span>
@@ -521,18 +508,17 @@ input,select,textarea{background:#0f1529!important;color:#eef1fb!important;borde
                     <span class="menu-text" style="color:var(--accent-red);">Logout</span>
                 </button>
             </div>
-            
+
             <div class="footer-credit">
-                <div class="dev-name">Developer — Iasan</div>
+                <div class="dev-name">Developer — SUMON BHAI</div>
             </div>
         </section>
 
-        <!-- MATCHES VIEW (Category) -->
         <section id="matches-view" class="app-section">
             <button class="back-nav" onclick="window.showTab('home')">
                 <i class="fa-solid fa-arrow-left"></i> Back
             </button>
-            
+
             <div class="match-tabs-container">
                 <button class="m-tab active" id="mt-Upcoming" onclick="window.filterMatchTab('Upcoming')">Matches</button>
                 <button class="m-tab" id="mt-Finished" onclick="window.filterMatchTab('Finished')">Result</button>
@@ -541,7 +527,6 @@ input,select,textarea{background:#0f1529!important;color:#eef1fb!important;borde
             <div id="matches-container"></div>
         </section>
 
-        <!-- WALLET VIEW -->
         <section id="wallet-view" class="app-section">
             <button class="back-nav" onclick="window.showTab('profile')">
                 <i class="fa-solid fa-arrow-left"></i> My Wallet
@@ -571,7 +556,6 @@ input,select,textarea{background:#0f1529!important;color:#eef1fb!important;borde
             </div>
         </section>
 
-        <!-- ADD MONEY VIEW -->
         <section id="add-money-view" class="app-section">
             <button class="back-nav" onclick="window.navigateSub('wallet')">
                 <i class="fa-solid fa-arrow-left"></i> Add Money
@@ -608,7 +592,6 @@ input,select,textarea{background:#0f1529!important;color:#eef1fb!important;borde
             <button class="am-verify-btn" onclick="window.triggerVerify()">VERIFY</button>
         </section>
 
-        <!-- WITHDRAW VIEW -->
         <section id="withdraw-view" class="app-section">
             <button class="back-nav" onclick="window.navigateSub('wallet')">
                 <i class="fa-solid fa-arrow-left"></i> Withdraw Money
@@ -638,7 +621,6 @@ input,select,textarea{background:#0f1529!important;color:#eef1fb!important;borde
             </div>
         </section>
 
-        <!-- HISTORY VIEW -->
         <section id="history-view" class="app-section">
             <button class="back-nav" onclick="window.navigateSub('wallet')">
                 <i class="fa-solid fa-arrow-left"></i> Transactions
@@ -646,14 +628,137 @@ input,select,textarea{background:#0f1529!important;color:#eef1fb!important;borde
             <div id="history-list"></div>
         </section>
 
-        <!-- EDIT PROFILE VIEW -->
+        <section id="refer-view" class="app-section">
+            <button class="back-nav" onclick="window.showTab('profile')">
+                <i class="fa-solid fa-arrow-left"></i> Refer & Earn
+            </button>
+            <div class="am-box">
+                <div style="font-weight:800; font-size:16px; margin-bottom:8px;">Your Referral Code</div>
+                <div style="display:flex; gap:10px; align-items:center; margin-bottom:14px;">
+                    <input type="text" id="my-refer-code" class="am-input" style="margin-bottom:0;" readonly>
+                    <button class="am-copy-btn" onclick="window.copyToClipboard('my-refer-code')">Copy</button>
+                </div>
+                <div style="font-size:12px; color:var(--text-gray); margin-bottom:18px;">
+                    বন্ধুকে রেফার করুন এবং বোনাস পান।
+                </div>
+                <div style="font-weight:800; font-size:15px; margin-bottom:8px;">Have a Referral Code?</div>
+                <input type="text" id="input-refer-code" class="am-input" placeholder="Enter friend's referral code">
+                <button class="btn-auth" onclick="window.claimReferral()">Claim Referral Bonus</button>
+            </div>
+        </section>
+
+        <section id="gift-view" class="app-section">
+            <button class="back-nav" onclick="window.showTab('profile')">
+                <i class="fa-solid fa-arrow-left"></i> Gift Center
+            </button>
+
+            <div class="am-box" style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:14px 18px;">
+                <div>
+                    <div style="font-size:11px; color:var(--text-gray); font-weight:700; text-transform:uppercase;">My ID Code</div>
+                    <div style="font-size:17px; font-weight:800; color:var(--primary);" id="gift-my-id-code">--</div>
+                </div>
+                <button class="am-copy-btn" onclick="window.copyToClipboard('gift-my-id-code')">Copy ID</button>
+            </div>
+
+            <div class="gift-option-tabs">
+                <button type="button" class="gift-opt-btn active" id="gopt-sent" onclick="window.switchGiftOption('sent')">
+                    <i class="fa-solid fa-paper-plane"></i> Sent Gift
+                </button>
+                <button type="button" class="gift-opt-btn" id="gopt-create" onclick="window.switchGiftOption('create')">
+                    <i class="fa-solid fa-plus-circle"></i> Create Gift
+                </button>
+                <button type="button" class="gift-opt-btn" id="gopt-redeem" onclick="window.switchGiftOption('redeem')">
+                    <i class="fa-solid fa-gift"></i> Redeem Gift
+                </button>
+            </div>
+
+            <!-- 1. Sent Gift (Direct ID Code Transfer) -->
+            <div id="gpanel-sent" class="am-box">
+                <div style="font-weight:800; font-size:16px; margin-bottom:8px;">
+                    Sent Gift (ID Code)
+                </div>
+                <div style="font-size:12px; color:var(--text-gray); margin-bottom:14px;">
+                    সরাসরি প্রাপকের ID Code (যেমন: BT1A2B3C4D) দিয়ে ব্যালেন্স পাঠান।
+                </div>
+                <div class="form-group">
+                    <label>Recipient ID Code</label>
+                    <input type="text" id="direct-gift-id" class="am-input" style="margin-bottom:0;" placeholder="e.g. BT1A2B3C4D">
+                </div>
+                <div class="form-group">
+                    <label>Amount (৳)</label>
+                    <input type="number" id="direct-gift-amount" class="am-input" style="margin-bottom:0;" placeholder="e.g. 20" min="1">
+                </div>
+                <button class="btn-auth" onclick="window.sendDirectGiftById()">Send Gift to ID</button>
+            </div>
+
+            <!-- 2. Create Gift (Code Generator) -->
+            <div id="gpanel-create" class="am-box" style="display:none;">
+                <div style="font-weight:800; font-size:16px; margin-bottom:8px;">
+                    Create Gift Code
+                </div>
+                <div style="font-size:12px; color:var(--text-gray); margin-bottom:14px;">
+                    আপনার ব্যালেন্স থেকে গিফট কোড তৈরি করুন।
+                </div>
+                <div class="form-group">
+                    <label>Gift Amount (৳)</label>
+                    <input type="number" id="send-gift-amount" class="am-input" style="margin-bottom:0;" placeholder="e.g. 20" min="1">
+                </div>
+                <div class="form-group">
+                    <label>Custom Code (Optional)</label>
+                    <input type="text" id="send-gift-code" class="am-input" style="margin-bottom:0;" placeholder="Auto-generated if blank">
+                </div>
+                <div class="form-group">
+                    <label>Usage Type</label>
+                    <select id="send-gift-type" class="am-input" style="margin-bottom:0;">
+                        <option value="single">Single Use (১ জন রিডিম করতে পারবে)</option>
+                        <option value="multi">Multi Use (একাধিক জন রিডিম করতে পারবে)</option>
+                    </select>
+                </div>
+                <button class="btn-auth" onclick="window.sendGiftCode()">Create Gift</button>
+            </div>
+
+            <!-- 3. Redeem Gift -->
+            <div id="gpanel-redeem" class="am-box" style="display:none;">
+                <div style="font-weight:800; font-size:16px; margin-bottom:8px;">
+                    Redeem Gift
+                </div>
+                <div style="font-size:12px; color:var(--text-gray); margin-bottom:14px;">
+                    গিফট কোড বসিয়ে ব্যালেন্সে টাকা যোগ করুন।
+                </div>
+                <input type="text" id="gift-code-input" class="am-input" placeholder="Enter gift code (e.g. BOTLA50)">
+                <button class="wd-submit-btn" onclick="window.redeemGiftCode()">Redeem Gift</button>
+            </div>
+
+            <div class="am-box">
+                <div style="font-weight:800; font-size:15px; margin-bottom:10px;">Sent Gifts & Created Codes</div>
+                <div id="sent-gifts-list"></div>
+            </div>
+        </section>
+
+        <section id="notifications-view" class="app-section">
+            <button class="back-nav" onclick="window.showTab('home')">
+                <i class="fa-solid fa-arrow-left"></i> Notice & Notifications
+            </button>
+            <div id="notifications-list"></div>
+        </section>
+
         <section id="edit-profile-view" class="app-section">
             <button class="back-nav" onclick="window.showTab('profile')">
                 <i class="fa-solid fa-arrow-left"></i> My Profile
             </button>
 
             <div class="am-box">
-                <div class="form-group"><label>Username</label><input type="text" id="ep-username" class="am-input" style="margin-bottom:0;"></div>
+                <div style="text-align:center; margin-bottom:16px;">
+                    <div class="profile-avatar-box" style="width:84px; height:84px;">
+                        <img id="ep-avatar-preview" src="https://cdn-icons-png.flaticon.com/512/149/149071.png">
+                    </div>
+                    <label for="ep-avatar-file" class="am-copy-btn" style="display:inline-block; margin-top:8px;">
+                        <i class="fa-solid fa-camera"></i> Choose Photo
+                    </label>
+                    <input type="file" id="ep-avatar-file" accept="image/*" style="display:none;" onchange="window.handleAvatarFile(event)">
+                </div>
+                <div class="form-group"><label>Avatar Image URL (Optional)</label><input type="url" id="ep-avatar-url" class="am-input" style="margin-bottom:0;" placeholder="https://example.com/photo.png" oninput="window.previewAvatarUrl()"></div>
+                <div class="form-group" style="margin-top:15px;"><label>Username</label><input type="text" id="ep-username" class="am-input" style="margin-bottom:0;"></div>
                 <div class="form-group" style="margin-top:15px;"><label>Email (Locked)</label><input type="email" id="ep-email" class="am-input" style="margin-bottom:0;" disabled></div>
                 <div class="form-group" style="margin-top:15px;"><label>Current Password</label><input type="password" id="ep-pass-cur" class="am-input" style="margin-bottom:0;"></div>
                 <div class="form-group" style="margin-top:15px;"><label>New Password</label><input type="password" id="ep-pass-new" class="am-input" style="margin-bottom:0;"></div>
@@ -661,7 +766,6 @@ input,select,textarea{background:#0f1529!important;color:#eef1fb!important;borde
             </div>
         </section>
 
-        <!-- DEVELOPER VIEW (FIXED) -->
         <section id="developer-view" class="app-section">
             <button class="back-nav" onclick="window.showTab('profile')">
                 <i class="fa-solid fa-arrow-left"></i> Back
@@ -688,7 +792,6 @@ input,select,textarea{background:#0f1529!important;color:#eef1fb!important;borde
             </div>
         </section>
 
-        <!-- JOIN MATCH VIEW (Screenshot 1) -->
         <section id="join-match-view" class="app-section" style="padding-bottom:100px;">
             <button class="back-nav" onclick="window.closeJoinPage()">
                 <i class="fa-solid fa-arrow-left"></i> Match Joining
@@ -697,7 +800,7 @@ input,select,textarea{background:#0f1529!important;color:#eef1fb!important;borde
             <div class="join-card">
                 <div class="join-match-title" id="join-page-title">Match Name</div>
                 <div class="join-meta" id="join-page-meta">Time</div>
-                
+
                 <div style="display:flex; justify-content:space-between; margin-bottom:15px;">
                     <span style="background:var(--bg-card); color:#b45309; padding:4px 10px; border-radius:10px; font-size:12px; font-weight:700;">Fee: ৳<span id="join-page-fee">0</span></span>
                     <span style="background:var(--bg-card); color:var(--text-dark); padding:4px 10px; border-radius:10px; font-size:12px; font-weight:700;">Kill: ৳0</span>
@@ -705,18 +808,20 @@ input,select,textarea{background:#0f1529!important;color:#eef1fb!important;borde
                 </div>
 
                 <div style="text-align:center; font-weight:700; margin-bottom:15px; color:var(--text-dark);" id="join-page-type">Solo</div>
-                
+
                 <div id="join-inputs-container"></div>
             </div>
-            
+
             <button class="join-btn-full" onclick="window.confirmJoin()">Join Now</button>
         </section>
 
-        <!-- BOTTOM NAVIGATION -->
         <nav class="bottom-nav">
             <div class="nav-items">
                 <button class="nav-item active" onclick="window.showTab('home')" id="nav-home">
                     <i class="fa-solid fa-house"></i><span>Home</span>
+                </button>
+                <button class="nav-item" onclick="window.showTab('leaderboard')" id="nav-leaderboard">
+                    <i class="fa-solid fa-trophy"></i><span>Leaders</span>
                 </button>
                 <button class="nav-item" onclick="window.showTab('mymatches')" id="nav-mymatches">
                     <i class="fa-solid fa-gamepad"></i><span>My Match</span>
@@ -726,10 +831,8 @@ input,select,textarea{background:#0f1529!important;color:#eef1fb!important;borde
                 </button>
             </div>
         </nav>
-
     </div>
 
-    <!-- MODALS -->
     <div id="room-modal" class="modal">
         <div class="modal-box">
             <div class="popup-close-btn" onclick="document.getElementById('room-modal').classList.remove('active')">✕</div>
@@ -750,25 +853,28 @@ input,select,textarea{background:#0f1529!important;color:#eef1fb!important;borde
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-        import { getDatabase, ref, set, onValue, push, update, get, serverTimestamp, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
-        import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged, updateProfile, updatePassword, reauthenticateWithCredential, EmailAuthProvider } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+        import { getDatabase, ref, set, onValue, push, update, get, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+        import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, signOut, onAuthStateChanged, updateProfile, updatePassword, reauthenticateWithCredential, EmailAuthProvider } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
         const firebaseConfig = {
-  apiKey: "AIzaSyClDzzgjxNzkrEWJibYJWXVUKkhnTComnU",
-  authDomain: "ff-tour-41262.firebaseapp.com",
-  databaseURL: "https://ff-tour-41262-default-rtdb.firebaseio.com",
-  projectId: "ff-tour-41262",
-  storageBucket: "ff-tour-41262.firebasestorage.app",
-  messagingSenderId: "292094076112",
-  appId: "1:292094076112:web:72adb17ad134a845122ad5",
-  measurementId: "G-F0DSTEW07G"
-};
-        
+            apiKey: "AIzaSyClDzzgjxNzkrEWJibYJWXVUKkhnTComnU",
+            authDomain: "ff-tour-41262.firebaseapp.com",
+            databaseURL: "https://ff-tour-41262-default-rtdb.firebaseio.com",
+            projectId: "ff-tour-41262",
+            storageBucket: "ff-tour-41262.firebasestorage.app",
+            messagingSenderId: "292094076112",
+            appId: "1:292094076112:web:72adb17ad134a845122ad5",
+            measurementId: "G-F0DSTEW07G"
+        };
+
         const app = initializeApp(firebaseConfig);
         const db = getDatabase(app);
         const auth = getAuth(app);
 
+        const DEFAULT_AVATAR = "https://cdn-icons-png.flaticon.com/512/149/149071.png";
         let currentUser = null;
+        let currentUserData = null;
+        let isRegistering = false;
         let depositBal = 0, winningBal = 0;
         let activeCategories = {};
         let rawMatches = [];
@@ -779,16 +885,31 @@ input,select,textarea{background:#0f1529!important;color:#eef1fb!important;borde
         let supportLink = "";
         let currentPayMethod = 'bkash';
         let allParticipants = {};
+        let allUsersCache = {};
+        let latestGiftCodesCache = {};
+        let latestDirectGiftsCache = {};
+        let latestNoticeText = "🏆 Welcome to BOTLA TOUR ! Join matches and win big prizes.";
+        let notificationsListData = [];
+        let pendingAvatarData = "";
 
         window.emailLogin = emailLogin;
         window.emailRegister = emailRegister;
+        window.forgotPassword = forgotPassword;
         window.handleLogout = handleLogout;
         window.toggleAuthMode = toggleAuthMode;
         window.copyToClipboard = copyToClipboard;
+        window.copyGiftValue = copyGiftValue;
         window.openSupport = openSupport;
         window.switchPayTab = switchPayTab;
         window.submitWithdraw = submitWithdraw;
         window.saveProfile = saveProfile;
+        window.handleAvatarFile = handleAvatarFile;
+        window.previewAvatarUrl = previewAvatarUrl;
+        window.claimReferral = claimReferral;
+        window.switchGiftOption = switchGiftOption;
+        window.sendDirectGiftById = sendDirectGiftById;
+        window.sendGiftCode = sendGiftCode;
+        window.redeemGiftCode = redeemGiftCode;
         window.confirmJoin = confirmJoin;
         window.prepJoin = prepJoin;
         window.checkRoom = checkRoom;
@@ -801,8 +922,8 @@ input,select,textarea{background:#0f1529!important;color:#eef1fb!important;borde
         window.openMatchDetails = openMatchDetails;
         window.closeJoinPage = closeJoinPage;
 
-        window.onload = () => { 
-            initData(); 
+        window.onload = () => {
+            initData();
             let progress = 0;
             const progressBar = document.getElementById('splash-progress');
             const interval = setInterval(() => {
@@ -819,6 +940,39 @@ input,select,textarea{background:#0f1529!important;color:#eef1fb!important;borde
             }, 30);
         };
 
+        function escapeHtml(str) {
+            return String(str || '').replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+        }
+
+        function getUserIdCode(uid) {
+            return "BT" + String(uid || '').slice(0, 8).toUpperCase();
+        }
+
+        function generateRandomGiftCode() {
+            const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+            let code = "GIFT";
+            for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
+            return code;
+        }
+
+        function syncUserIdCodeUI() {
+            if (!currentUser) return;
+            const code = (currentUserData && currentUserData.idCode) || getUserIdCode(currentUser.uid);
+            const pEl = document.getElementById('profile-id-code');
+            const gEl = document.getElementById('gift-my-id-code');
+            if (pEl) pEl.innerText = code;
+            if (gEl) gEl.innerText = code;
+        }
+
+        function switchGiftOption(opt) {
+            ['sent', 'create', 'redeem'].forEach(k => {
+                const btn = document.getElementById('gopt-' + k);
+                const panel = document.getElementById('gpanel-' + k);
+                if (btn) btn.classList.toggle('active', k === opt);
+                if (panel) panel.style.display = (k === opt) ? 'block' : 'none';
+            });
+        }
+
         function initData() {
             onValue(ref(db, 'categories'), s => {
                 const d = s.val();
@@ -831,7 +985,7 @@ input,select,textarea{background:#0f1529!important;color:#eef1fb!important;borde
                         <div class="cat-card" onclick="window.openCategory('${k}')">
                              <img src="${v.img}" class="cat-card-img">
                              <div class="cat-card-info">
-                                 <div class="cat-card-title">${v.name}</div>
+                                 <div class="cat-card-title">${escapeHtml(v.name)}</div>
                                  <div class="cat-card-count" id="count-${k}">0 Matches</div>
                              </div>
                         </div>`;
@@ -850,10 +1004,25 @@ input,select,textarea{background:#0f1529!important;color:#eef1fb!important;borde
             });
 
             onValue(ref(db, 'match_participants'), s => {
-                allParticipants = s.val() || {}; 
+                allParticipants = s.val() || {};
                 calculateJoinedMatches();
             });
-            
+
+            onValue(ref(db, 'users'), s => {
+                allUsersCache = s.val() || {};
+                renderLeaderboard(allUsersCache);
+            });
+
+            onValue(ref(db, 'gift_codes'), s => {
+                latestGiftCodesCache = s.val() || {};
+                renderSentGifts();
+            });
+
+            onValue(ref(db, 'direct_gifts'), s => {
+                latestDirectGiftsCache = s.val() || {};
+                renderSentGifts();
+            });
+
             onValue(ref(db, 'app_settings'), s => {
                 const d = s.val();
                 if(d) {
@@ -862,7 +1031,19 @@ input,select,textarea{background:#0f1529!important;color:#eef1fb!important;borde
                         document.querySelector('.brand-name').innerText = d.app_name;
                     }
                     if(d.app_logo) document.getElementById('splash-logo').src = d.app_logo;
-                    if(d.notice) document.getElementById('dynamic-notice').innerText = d.notice;
+                    if(d.notice) {
+                        latestNoticeText = d.notice;
+                        document.getElementById('dynamic-notice').innerText = d.notice;
+                    }
+                    if(d.notifications) {
+                        notificationsListData = Array.isArray(d.notifications)
+                            ? d.notifications
+                            : Object.values(d.notifications);
+                    } else {
+                        notificationsListData = [];
+                    }
+                    renderNotifications();
+
                     if(d.bkash_number) document.getElementById('bkash-num-display').innerText = d.bkash_number;
                     if(d.nagad_number) document.getElementById('nagad-num-display').innerText = d.nagad_number;
                     if(d.rocket_number) document.getElementById('rocket-num-display').innerText = d.rocket_number;
@@ -886,6 +1067,113 @@ input,select,textarea{background:#0f1529!important;color:#eef1fb!important;borde
             startTimers();
         }
 
+        function renderSentGifts() {
+            const container = document.getElementById('sent-gifts-list');
+            if (!container) return;
+            if (!currentUser) {
+                container.innerHTML = "<div class='empty-msg'>Login to see sent gifts</div>";
+                return;
+            }
+
+            const items = [];
+
+            Object.entries(latestDirectGiftsCache || {}).forEach(([id, g]) => {
+                if (g && g.senderUid === currentUser.uid) {
+                    items.push({
+                        ts: g.timestamp || 0,
+                        title: `ID Gift → ${g.recipientIdCode || g.recipientUid}`,
+                        sub: `${g.recipientName || 'User'} • ${g.date || ''}`,
+                        amount: g.amount || 0,
+                        copyVal: g.recipientIdCode || ''
+                    });
+                }
+            });
+
+            Object.entries(latestGiftCodesCache || {}).forEach(([code, g]) => {
+                if (g && g.createdBy === currentUser.uid) {
+                    const statusText = g.multiUse ? 'Multi Use' : (g.used ? 'Claimed' : 'Active');
+                    items.push({
+                        ts: g.timestamp || 0,
+                        title: `Code: ${code} (${statusText})`,
+                        sub: g.date || '',
+                        amount: g.amount || 0,
+                        copyVal: code
+                    });
+                }
+            });
+
+            items.sort((a, b) => b.ts - a.ts);
+
+            if (!items.length) {
+                container.innerHTML = "<div class='empty-msg'>No sent gifts yet</div>";
+                return;
+            }
+
+            container.innerHTML = items.map(it => `
+                <div class="history-card">
+                    <div>
+                        <div class="hc-title">${escapeHtml(it.title)}</div>
+                        <div class="hc-date">${escapeHtml(it.sub)}</div>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <div class="hc-amount" style="margin-top:0;">৳${it.amount}</div>
+                        ${it.copyVal ? `<button class="am-copy-btn" onclick="window.copyGiftValue('${escapeHtml(it.copyVal)}')">Copy</button>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderLeaderboard(usersObj) {
+            const container = document.getElementById('leaderboard-list');
+            if (!container) return;
+            const rows = Object.entries(usersObj).map(([uid, u]) => ({
+                uid,
+                name: u.username || u.name || 'Player',
+                avatar: u.avatar || DEFAULT_AVATAR,
+                winning: parseFloat(u.winning) || 0,
+                deposit: parseFloat(u.deposit) || 0
+            })).sort((a, b) => b.winning - a.winning).slice(0, 20);
+
+            if (!rows.length) {
+                container.innerHTML = "<div class='empty-msg'>No leaderboard data yet</div>";
+                return;
+            }
+            container.innerHTML = rows.map((r, idx) => {
+                const rank = idx + 1;
+                const rankClass = rank === 1 ? 'rank-1' : rank === 2 ? 'rank-2' : rank === 3 ? 'rank-3' : '';
+                return `
+                <div class="leaderboard-row">
+                    <div class="leaderboard-left">
+                        <div class="rank-badge ${rankClass}">#${rank}</div>
+                        <img src="${escapeHtml(r.avatar)}" class="leaderboard-avatar" onerror="this.src='${DEFAULT_AVATAR}'">
+                        <div>
+                            <div style="font-weight:700; font-size:14px;">${escapeHtml(r.name)}</div>
+                            <div style="font-size:11px; color:var(--text-gray);">Winning Earnings</div>
+                        </div>
+                    </div>
+                    <div style="font-weight:800; color:var(--primary);">৳ ${r.winning.toFixed(0)}</div>
+                </div>`;
+            }).join('');
+        }
+
+        function renderNotifications() {
+            const container = document.getElementById('notifications-list');
+            if (!container) return;
+            const items = notificationsListData.length
+                ? notificationsListData.slice().reverse()
+                : [{ title: 'Notice', message: latestNoticeText, date: 'Latest' }];
+
+            container.innerHTML = items.map(n => `
+                <div class="history-card" style="display:block; margin-bottom:12px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                        <div class="hc-title">${escapeHtml(n.title || 'Notice')}</div>
+                        <div class="hc-date">${escapeHtml(n.date || '')}</div>
+                    </div>
+                    <div style="font-size:13px; color:var(--text-gray); line-height:1.5;">${escapeHtml(n.message || n.text || '')}</div>
+                </div>
+            `).join('');
+        }
+
         function calculateJoinedMatches() {
             userJoinedMatches = [];
             if(allParticipants && currentUser) {
@@ -905,7 +1193,7 @@ input,select,textarea{background:#0f1529!important;color:#eef1fb!important;borde
                  if(el) el.innerText = `${n} Matches Found`;
              });
         }
-        
+
         let slideIndex = 0; let slideInterval;
         function initSlider() {
             const slides = document.querySelectorAll('.slide');
@@ -934,11 +1222,12 @@ input,select,textarea{background:#0f1529!important;color:#eef1fb!important;borde
                 document.querySelectorAll('.app-section').forEach(e => e.classList.remove('active'));
                 const target = document.getElementById(`tab-${t}-view`);
                 if(target) target.classList.add('active');
-                if(['home', 'mymatches', 'profile'].includes(t)) {
+                if(['home', 'leaderboard', 'mymatches', 'profile'].includes(t)) {
                     document.body.classList.remove('sub-page');
                     document.querySelector('.bottom-nav').classList.remove('hidden');
                 }
                 if(t === 'mymatches') loadMyMatches();
+                if(t === 'profile') syncUserIdCodeUI();
                 toggleLoader(false);
             }, 300);
         }
@@ -951,23 +1240,58 @@ input,select,textarea{background:#0f1529!important;color:#eef1fb!important;borde
                 document.querySelector('.bottom-nav').classList.add('hidden');
                 const targetMap = {
                     'wallet': 'wallet-view', 'add-money': 'add-money-view', 'withdraw': 'withdraw-view',
-                    'history': 'history-view', 'edit-profile': 'edit-profile-view', 'developer': 'developer-view'
+                    'history': 'history-view', 'refer': 'refer-view', 'gift': 'gift-view',
+                    'notifications': 'notifications-view', 'edit-profile': 'edit-profile-view', 'developer': 'developer-view'
                 };
                 const targetId = targetMap[t];
                 if(targetId) document.getElementById(targetId).classList.add('active');
-                
+
                 if(t==='wallet' && currentUser) {
                     document.getElementById('withdraw-available-wallet').innerText = winningBal;
                     document.getElementById('deposit-available-wallet').innerText = depositBal;
                 } else if(t==='withdraw' && currentUser) {
                     document.getElementById('withdraw-available').innerText = winningBal;
                 } else if(t==='history') loadHistory();
-                else if(t==='edit-profile' && currentUser) {
-                     document.getElementById('ep-username').value = currentUser.displayName || '';
+                else if(t==='refer' && currentUser) {
+                    document.getElementById('my-refer-code').value = getUserIdCode(currentUser.uid);
+                } else if(t==='gift' && currentUser) {
+                    syncUserIdCodeUI();
+                    renderSentGifts();
+                } else if(t==='notifications') {
+                    renderNotifications();
+                } else if(t==='edit-profile' && currentUser) {
+                     const avatar = (currentUserData && currentUserData.avatar) || currentUser.photoURL || DEFAULT_AVATAR;
+                     pendingAvatarData = "";
+                     document.getElementById('ep-avatar-preview').src = avatar;
+                     document.getElementById('ep-avatar-url').value = avatar.startsWith('http') ? avatar : '';
+                     document.getElementById('ep-username').value = (currentUserData && currentUserData.username) || currentUser.displayName || '';
                      document.getElementById('ep-email').value = currentUser.email || '';
                 }
                 toggleLoader(false);
             }, 300);
+        }
+
+        function handleAvatarFile(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            if (file.size > 1500000) {
+                return Swal.fire({ icon: 'warning', title: 'File too large', text: '1.5MB-এর ছোট ছবি বা URL ব্যবহার করুন।', confirmButtonText: 'Close' });
+            }
+            const reader = new FileReader();
+            reader.onload = () => {
+                pendingAvatarData = String(reader.result || '');
+                document.getElementById('ep-avatar-preview').src = pendingAvatarData;
+                document.getElementById('ep-avatar-url').value = '';
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function previewAvatarUrl() {
+            const url = document.getElementById('ep-avatar-url').value.trim();
+            if (url.startsWith('http')) {
+                pendingAvatarData = url;
+                document.getElementById('ep-avatar-preview').src = url;
+            }
         }
 
         function selectWithdrawMethod(el, method) {
@@ -993,7 +1317,7 @@ input,select,textarea{background:#0f1529!important;color:#eef1fb!important;borde
             const c = document.getElementById('matches-container');
             c.innerHTML = "";
             let m = rawMatches.filter(x => x.categoryId === currentActiveCategory && x.status === status);
-            
+
             if(m.length === 0) c.innerHTML = `<div class='empty-msg'>No Matches Found</div>`;
             else m.forEach(x => c.innerHTML += createMatchCardHTML(x, (status==='Finished' ? 'result' : 'play')));
         }
@@ -1014,7 +1338,7 @@ input,select,textarea{background:#0f1529!important;color:#eef1fb!important;borde
             const perc = Math.min((joined/total)*100, 100);
             const isJoined = userJoinedMatches.includes(m.dbKey);
             const catImg = activeCategories[m.categoryId] ? activeCategories[m.categoryId].img : '';
-            
+
             let btnJoinHTML = '';
             if (type === 'play') {
                 btnJoinHTML = isJoined ? `<button class="btn-join-main disabled">JOINED</button>` : `<button class="btn-join-main" onclick="event.stopPropagation(); window.prepJoin('${m.dbKey}', '${m.type}', ${m.entry}, '${m.dbKey}', '${String(m.title || '').replace(/['"\\<>]/g, '')}')">Join Now</button>`;
@@ -1031,17 +1355,17 @@ input,select,textarea{background:#0f1529!important;color:#eef1fb!important;borde
                 <div class="banner-box">
                     <img src="${catImg}" alt="Match Banner">
                     <div class="banner-overlay"></div>
-                    <div class="badge-map">${m.map || 'Bermuda'}</div>
+                    <div class="badge-map">${escapeHtml(m.map || 'Bermuda')}</div>
                     <div class="badge-id">ID: ${shortId}</div>
                     ${type !== 'result' ? `<div class="timer-badge match-countdown" data-time="${m.timestamp}"><i class="far fa-clock"></i> <span class="timer-display">Loading...</span></div>` : ''}
-                    <h3 class="banner-title">${m.title}</h3>
+                    <h3 class="banner-title">${escapeHtml(m.title)}</h3>
                 </div>
 
                 <div class="stats-grid">
                     <div class="stat-item"><i class="fa-solid fa-sack-dollar"></i><span class="stat-lbl">Prize Pool</span><span class="stat-val">৳${m.total_prize || 0}</span></div>
                     <div class="stat-item"><i class="fa-solid fa-skull"></i><span class="stat-lbl">Per Kill</span><span class="stat-val">৳${m.per_kill || 0}</span></div>
                     <div class="stat-item"><i class="fa-solid fa-ticket"></i><span class="stat-lbl">Entry</span><span class="stat-val">৳${m.entry || 0}</span></div>
-                    <div class="stat-item"><i class="fa-solid fa-users"></i><span class="stat-lbl">Type</span><span class="stat-val">${m.type || 'Solo'}</span></div>
+                    <div class="stat-item"><i class="fa-solid fa-users"></i><span class="stat-lbl">Type</span><span class="stat-val">${escapeHtml(m.type || 'Solo')}</span></div>
                 </div>
 
                 <div class="action-container">
@@ -1062,9 +1386,7 @@ input,select,textarea{background:#0f1529!important;color:#eef1fb!important;borde
         function openMatchDetails(key) {
             const m = rawMatches.find(x => x.dbKey === key);
             if(!m) return;
-            // Since we didn't create a separate match details view in this light theme, 
-            // we'll just show a placeholder or you can route to join if not joined.
-            Swal.fire({ title: m.title, text: `Map: ${m.map} | Type: ${m.type}`, icon: 'info' });
+            Swal.fire({ title: m.title, text: `Map: ${m.map} | Type: ${m.type}`, icon: 'info', confirmButtonText: 'Close' });
         }
 
         function checkRoom(key) {
@@ -1073,31 +1395,31 @@ input,select,textarea{background:#0f1529!important;color:#eef1fb!important;borde
              if(!m) return;
              const isJoined = userJoinedMatches.includes(key);
              if(isJoined) {
-                 if(!m.room_id) Swal.fire({ icon: 'info', title: 'Wait', text: 'Room details will be shared before match starts.', confirmButtonText: 'OK' });
+                 if(!m.room_id) Swal.fire({ icon: 'info', title: 'Wait', text: 'রুম ডিটেইল ৪-৫ মিনিট আগে দেওয়া হবে.', confirmButtonText: 'Close' });
                  else {
                      document.getElementById('popup-room-id').innerText = m.room_id;
                      document.getElementById('popup-room-pass').innerText = m.room_pass;
                      document.getElementById('room-modal').classList.add('active');
                  }
              } else {
-                 Swal.fire({ icon: 'warning', title: 'Not Joined', text: 'You have not joined this match.', confirmButtonText: 'OK' });
+                 Swal.fire({ icon: 'warning', title: 'Not Joined', text: 'You have not joined this match.', confirmButtonText: 'Close' });
              }
         }
 
         function prepJoin(id, type, fee, key, title) {
              if(!currentUser) return;
-             if(userJoinedMatches.includes(id)) return Swal.fire({ icon:'warning', title:'Already Joined' });
+             if(userJoinedMatches.includes(id)) return Swal.fire({ icon:'warning', title:'Already Joined', confirmButtonText: 'Close' });
              currentJoinId = id; currentEntryFee = fee;
-             
+
              document.getElementById('join-page-title').innerText = title || "Match";
-             document.getElementById('join-page-meta').innerText = "Entry Type: " + type; 
+             document.getElementById('join-page-meta').innerText = "Entry Type: " + type;
              document.getElementById('join-page-fee').innerText = fee;
-             
+
              const ic = document.getElementById('join-inputs-container');
              ic.innerHTML = "";
              let slots = type.toLowerCase().includes('duo') ? 2 : (type.toLowerCase().includes('squad') ? 4 : 1);
              for(let i=1; i<=slots; i++) ic.innerHTML += `<input type="text" class="join-input p-name" placeholder="Player ${i} Game Name / UID">`;
-             
+
              document.querySelectorAll('.app-section').forEach(e => e.classList.remove('active'));
              document.body.classList.add('sub-page');
              document.querySelector('.bottom-nav').classList.add('hidden');
@@ -1111,19 +1433,19 @@ input,select,textarea{background:#0f1529!important;color:#eef1fb!important;borde
         }
 
         async function confirmJoin() {
-             if(userJoinedMatches.includes(currentJoinId)) return Swal.fire({ icon:'warning', title:'Already Joined' });
+             if(userJoinedMatches.includes(currentJoinId)) return Swal.fire({ icon:'warning', title:'Already Joined', confirmButtonText: 'Close' });
              const inps = document.querySelectorAll('.p-name');
              let names = [];
              inps.forEach(i => { if(i.value.trim()) names.push(i.value.trim()); });
-             if(names.length !== inps.length) return Swal.fire('Error', "Fill all player names", 'error');
-             
+             if(names.length !== inps.length) return Swal.fire({ icon: 'error', title: "Fill all player names", confirmButtonText: 'Close' });
+
              const total = currentEntryFee * names.length;
-             if((depositBal + winningBal) < total) return Swal.fire('Error', "Insufficient Balance", 'error');
-             
+             if((depositBal + winningBal) < total) return Swal.fire({ icon: 'error', title: "Insufficient Balance", confirmButtonText: 'Close' });
+
              toggleLoader(true);
              try {
                  const ms = (await get(ref(db, 'matches/' + currentJoinId))).val();
-                 if (!ms || (ms.joined || 0) + names.length > (ms.total || 48)) { toggleLoader(false); return Swal.fire('Error', 'Match is full', 'error'); }
+                 if (!ms || (ms.joined || 0) + names.length > (ms.total || 48)) { toggleLoader(false); return Swal.fire({ icon: 'error', title: 'Match is full', confirmButtonText: 'Close' }); }
                  const userRef = ref(db, 'users/' + currentUser.uid);
                  const result = await runTransaction(userRef, (data) => {
                      if (data === null) return data;
@@ -1135,56 +1457,308 @@ input,select,textarea{background:#0f1529!important;color:#eef1fb!important;borde
                      data.deposit = dep; data.winning = win;
                      return data;
                  });
-                 
+
                  if (result.committed) {
                      for(let n of names) await push(ref(db, 'match_participants/' + currentJoinId), { ign: n, joinedBy: currentUser.uid, kills:0, win:0 });
                      const mRef = ref(db, 'matches/' + currentJoinId);
                      const snap = await get(mRef);
                      await update(mRef, {joined: ((snap.val().joined)||0) + names.length});
-                     
+
                      const tid = push(ref(db, 'transactions/'+currentUser.uid)).key;
                      await set(ref(db, 'transactions/'+currentUser.uid+'/'+tid), { type: 'Match Join', amount: total, status: 'Success', date: new Date().toLocaleString() });
-                     
+
                      await refreshBalances();
                      toggleLoader(false);
-                     Swal.fire({ icon: 'success', title: 'Joined!', text: 'You joined the match.', confirmButtonText: 'OK' }).then(() => closeJoinPage());
-                 } else { toggleLoader(false); Swal.fire('Error', 'Insufficient Balance', 'error'); }
-             } catch(e) { toggleLoader(false); Swal.fire('Error', 'Failed to join', 'error'); }
+                     Swal.fire({ icon: 'success', title: 'Joined!', text: 'You joined the match.', confirmButtonText: 'Close' }).then(() => closeJoinPage());
+                 } else { toggleLoader(false); Swal.fire({ icon: 'error', title: 'Insufficient Balance', confirmButtonText: 'Close' }); }
+             } catch(e) { toggleLoader(false); Swal.fire({ icon: 'error', title: 'Failed to join', confirmButtonText: 'Close' }); }
         }
 
         async function refreshBalances() {
             if (!currentUser) return;
             const snap = await get(ref(db, 'users/' + currentUser.uid));
             const d = snap.val();
-            if (d) { depositBal = parseFloat(d.deposit) || 0; winningBal = parseFloat(d.winning) || 0; updateBalanceUI(); }
+            if (d) { currentUserData = d; depositBal = parseFloat(d.deposit) || 0; winningBal = parseFloat(d.winning) || 0; updateBalanceUI(); syncUserIdCodeUI(); }
         }
 
         function updateBalanceUI() {
-            document.getElementById('wallet-balance-display').innerText = (depositBal + winningBal).toFixed(2);
+            const totalText = (depositBal + winningBal).toFixed(2);
+            const homeBal = document.getElementById('home-balance-display');
+            if (homeBal) homeBal.innerText = totalText;
+            document.getElementById('wallet-balance-display').innerText = totalText;
             document.getElementById('withdraw-available').innerText = winningBal;
             document.getElementById('deposit-available-wallet').innerText = depositBal;
             document.getElementById('withdraw-available-wallet').innerText = winningBal;
         }
 
         function saveProfile() {
-             const n = document.getElementById('ep-username').value;
+             const n = document.getElementById('ep-username').value.trim();
+             const urlInput = document.getElementById('ep-avatar-url').value.trim();
+             const avatarValue = pendingAvatarData || (urlInput.startsWith('http') ? urlInput : (currentUserData && currentUserData.avatar) || '');
              const curP = document.getElementById('ep-pass-cur').value;
              const newP = document.getElementById('ep-pass-new').value;
              const promises = [];
              toggleLoader(true);
-             if(n && n !== currentUser.displayName) promises.push(updateProfile(currentUser, {displayName: n}).then(() => update(ref(db, 'users/'+currentUser.uid), {username: n})));
-             if(newP) {
-                 if(!curP) { toggleLoader(false); return Swal.fire('Error', "Current password required", 'error'); }
+
+             if (n && n !== currentUser.displayName) {
+                 promises.push(updateProfile(currentUser, { displayName: n }));
+             }
+             const dbUpdates = { idCode: getUserIdCode(currentUser.uid) };
+             if (n) dbUpdates.username = n;
+             if (avatarValue) dbUpdates.avatar = avatarValue;
+             promises.push(update(ref(db, 'users/' + currentUser.uid), dbUpdates));
+
+             if (newP) {
+                 if(!curP) { toggleLoader(false); return Swal.fire({ icon: 'error', title: "Current password required", confirmButtonText: 'Close' }); }
                  const cred = EmailAuthProvider.credential(currentUser.email, curP);
                  promises.push(reauthenticateWithCredential(currentUser, cred).then(() => updatePassword(currentUser, newP)));
              }
              Promise.all(promises).then(() => {
-                 toggleLoader(false); Swal.fire({ icon:'success', title:'Success', text:'Profile Updated' });
+                 if (avatarValue) {
+                     document.getElementById('profile-avatar').src = avatarValue;
+                     document.getElementById('ep-avatar-preview').src = avatarValue;
+                 }
+                 if (n) document.getElementById('profile-name').innerText = n;
+                 pendingAvatarData = "";
+                 toggleLoader(false); Swal.fire({ icon:'success', title:'Profile Updated', confirmButtonText: 'Close' });
                  document.getElementById('ep-pass-cur').value = ''; document.getElementById('ep-pass-new').value = '';
-             }).catch(e => { toggleLoader(false); Swal.fire('Error', e.message, 'error'); });
+             }).catch(e => { toggleLoader(false); Swal.fire({ icon: 'error', title: e.message, confirmButtonText: 'Close' }); });
         }
-        
-        // FIXED WITHDRAW FUNCTION
+
+        async function claimReferral() {
+            if (!currentUser) return;
+            const code = document.getElementById('input-refer-code').value.trim().toUpperCase();
+            if (!code) return Swal.fire({ icon: 'warning', title: 'Enter referral code', confirmButtonText: 'Close' });
+            const myCode = getUserIdCode(currentUser.uid);
+            if (code === myCode) return Swal.fire({ icon: 'error', title: 'Self referral not allowed', confirmButtonText: 'Close' });
+
+            toggleLoader(true);
+            try {
+                const alreadySnap = await get(ref(db, 'refer_claims/' + currentUser.uid));
+                if (alreadySnap.exists()) {
+                    toggleLoader(false);
+                    return Swal.fire({ icon: 'info', title: 'Already Claimed', confirmButtonText: 'Close' });
+                }
+
+                const usersSnap = await get(ref(db, 'users'));
+                const users = usersSnap.val() || {};
+                const referrerUid = Object.keys(users).find(uid => ((users[uid] && users[uid].idCode) || getUserIdCode(uid)) === code);
+                if (!referrerUid) {
+                    toggleLoader(false);
+                    return Swal.fire({ icon: 'error', title: 'Invalid Referral Code', confirmButtonText: 'Close' });
+                }
+
+                const bonus = 10;
+                await runTransaction(ref(db, 'users/' + referrerUid + '/deposit'), cur => (parseFloat(cur) || 0) + bonus);
+                await runTransaction(ref(db, 'users/' + currentUser.uid + '/deposit'), cur => (parseFloat(cur) || 0) + bonus);
+                await set(ref(db, 'refer_claims/' + currentUser.uid), { code, referrerUid, date: new Date().toLocaleString() });
+
+                const tid = push(ref(db, 'transactions/' + currentUser.uid)).key;
+                await set(ref(db, 'transactions/' + currentUser.uid + '/' + tid), { type: 'Referral Bonus', amount: bonus, status: 'Success', date: new Date().toLocaleString() });
+
+                await refreshBalances();
+                toggleLoader(false);
+                Swal.fire({ icon: 'success', title: 'Referral Bonus Added!', text: `৳${bonus} যোগ হয়েছে।`, confirmButtonText: 'Close' });
+            } catch (e) {
+                toggleLoader(false);
+                Swal.fire({ icon: 'error', title: 'Referral Failed', text: e.message, confirmButtonText: 'Close' });
+            }
+        }
+
+        async function sendDirectGiftById() {
+            if (!currentUser) return;
+            const targetId = document.getElementById('direct-gift-id').value.trim().toUpperCase();
+            const amount = parseFloat(document.getElementById('direct-gift-amount').value);
+
+            if (!targetId) return Swal.fire({ icon: 'warning', title: 'Recipient ID Code দিন', confirmButtonText: 'Close' });
+            if (!amount || amount <= 0) return Swal.fire({ icon: 'warning', title: 'Valid amount দিন', confirmButtonText: 'Close' });
+            if ((depositBal + winningBal) < amount) return Swal.fire({ icon: 'error', title: 'Insufficient Balance', confirmButtonText: 'Close' });
+
+            toggleLoader(true);
+            try {
+                const usersSnap = await get(ref(db, 'users'));
+                const users = usersSnap.val() || {};
+                const recipientUid = Object.keys(users).find(uid => {
+                    const code = ((users[uid] && users[uid].idCode) || getUserIdCode(uid)).toUpperCase();
+                    return code === targetId || uid.toUpperCase() === targetId;
+                });
+
+                if (!recipientUid) {
+                    toggleLoader(false);
+                    return Swal.fire({ icon: 'error', title: 'ID Code পাওয়া যায়নি', confirmButtonText: 'Close' });
+                }
+                if (recipientUid === currentUser.uid) {
+                    toggleLoader(false);
+                    return Swal.fire({ icon: 'warning', title: 'নিজের ID-তে গিফট পাঠানো যাবে না', confirmButtonText: 'Close' });
+                }
+
+                const deductResult = await runTransaction(ref(db, 'users/' + currentUser.uid), data => {
+                    if (!data) return data;
+                    let dep = parseFloat(data.deposit) || 0;
+                    let win = parseFloat(data.winning) || 0;
+                    if ((dep + win) < amount) return;
+                    let rem = amount;
+                    if (dep >= rem) dep -= rem;
+                    else { rem -= dep; dep = 0; win -= rem; }
+                    data.deposit = dep;
+                    data.winning = win;
+                    return data;
+                });
+
+                if (!deductResult.committed) {
+                    toggleLoader(false);
+                    return Swal.fire({ icon: 'error', title: 'Insufficient Balance', confirmButtonText: 'Close' });
+                }
+
+                await runTransaction(ref(db, 'users/' + recipientUid + '/deposit'), cur => (parseFloat(cur) || 0) + amount);
+
+                const recipientIdCode = (users[recipientUid] && users[recipientUid].idCode) || getUserIdCode(recipientUid);
+                const recipientName = (users[recipientUid] && users[recipientUid].username) || 'User';
+                const nowStr = new Date().toLocaleString();
+
+                const gid = push(ref(db, 'direct_gifts')).key;
+                await set(ref(db, 'direct_gifts/' + gid), {
+                    senderUid: currentUser.uid,
+                    senderIdCode: getUserIdCode(currentUser.uid),
+                    recipientUid,
+                    recipientIdCode,
+                    recipientName,
+                    amount,
+                    date: nowStr,
+                    timestamp: Date.now()
+                });
+
+                const sTid = push(ref(db, 'transactions/' + currentUser.uid)).key;
+                await set(ref(db, 'transactions/' + currentUser.uid + '/' + sTid), {
+                    type: `Gift Sent to ${recipientIdCode}`,
+                    amount,
+                    status: 'Success',
+                    date: nowStr
+                });
+
+                const rTid = push(ref(db, 'transactions/' + recipientUid)).key;
+                await set(ref(db, 'transactions/' + recipientUid + '/' + rTid), {
+                    type: `Gift Received from ${getUserIdCode(currentUser.uid)}`,
+                    amount,
+                    status: 'Success',
+                    date: nowStr
+                });
+
+                document.getElementById('direct-gift-id').value = '';
+                document.getElementById('direct-gift-amount').value = '';
+                await refreshBalances();
+                toggleLoader(false);
+                Swal.fire({ icon: 'success', title: 'Gift Sent!', text: `৳${amount} পাঠানো হয়েছে ${recipientIdCode} (${recipientName}) আইডিতে।`, confirmButtonText: 'Close' });
+            } catch (e) {
+                toggleLoader(false);
+                Swal.fire({ icon: 'error', title: 'Send Failed', text: e.message, confirmButtonText: 'Close' });
+            }
+        }
+
+        async function sendGiftCode() {
+            if (!currentUser) return;
+            const amount = parseFloat(document.getElementById('send-gift-amount').value);
+            const customCode = document.getElementById('send-gift-code').value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+            const multiUse = document.getElementById('send-gift-type').value === 'multi';
+
+            if (!amount || amount <= 0) return Swal.fire({ icon: 'warning', title: 'Valid amount দিন', confirmButtonText: 'Close' });
+            if ((depositBal + winningBal) < amount) return Swal.fire({ icon: 'error', title: 'Insufficient Balance', confirmButtonText: 'Close' });
+
+            const code = customCode || generateRandomGiftCode();
+            toggleLoader(true);
+            try {
+                const existing = await get(ref(db, 'gift_codes/' + code));
+                if (existing.exists()) {
+                    toggleLoader(false);
+                    return Swal.fire({ icon: 'error', title: 'Code already exists', confirmButtonText: 'Close' });
+                }
+
+                const txResult = await runTransaction(ref(db, 'users/' + currentUser.uid), data => {
+                    if (!data) return data;
+                    let dep = parseFloat(data.deposit) || 0;
+                    let win = parseFloat(data.winning) || 0;
+                    if ((dep + win) < amount) return;
+                    let rem = amount;
+                    if (dep >= rem) dep -= rem;
+                    else { rem -= dep; dep = 0; win -= rem; }
+                    data.deposit = dep;
+                    data.winning = win;
+                    return data;
+                });
+
+                if (!txResult.committed) {
+                    toggleLoader(false);
+                    return Swal.fire({ icon: 'error', title: 'Insufficient Balance', confirmButtonText: 'Close' });
+                }
+
+                await set(ref(db, 'gift_codes/' + code), {
+                    amount,
+                    multiUse,
+                    used: false,
+                    createdBy: currentUser.uid,
+                    date: new Date().toLocaleString(),
+                    timestamp: Date.now()
+                });
+
+                const tid = push(ref(db, 'transactions/'+currentUser.uid)).key;
+                await set(ref(db, 'transactions/' + currentUser.uid + '/' + tid), { type: 'Gift Created (' + code + ')', amount, status: 'Success', date: new Date().toLocaleString() });
+
+                document.getElementById('send-gift-amount').value = '';
+                document.getElementById('send-gift-code').value = '';
+                await refreshBalances();
+                toggleLoader(false);
+                Swal.fire({ icon: 'success', title: 'Gift Created!', html: `Code: <b>${escapeHtml(code)}</b><br>Amount: ৳${amount}`, confirmButtonText: 'Close' });
+            } catch (e) {
+                toggleLoader(false);
+                Swal.fire({ icon: 'error', title: 'Create Gift Failed', text: e.message, confirmButtonText: 'Close' });
+            }
+        }
+
+        async function redeemGiftCode() {
+            if (!currentUser) return;
+            const code = document.getElementById('gift-code-input').value.trim().toUpperCase();
+            if (!code) return Swal.fire({ icon: 'warning', title: 'Enter gift code', confirmButtonText: 'Close' });
+
+            toggleLoader(true);
+            try {
+                const giftRef = ref(db, 'gift_codes/' + code);
+                const snap = await get(giftRef);
+                if (!snap.exists()) {
+                    toggleLoader(false);
+                    return Swal.fire({ icon: 'error', title: 'Invalid Gift Code', confirmButtonText: 'Close' });
+                }
+                const gift = snap.val();
+                if (gift.createdBy && gift.createdBy === currentUser.uid) {
+                    toggleLoader(false);
+                    return Swal.fire({ icon: 'warning', title: 'নিজের তৈরি গিফট রিডিম করা যাবে না', confirmButtonText: 'Close' });
+                }
+                if (gift.used || (gift.claimedBy && gift.claimedBy[currentUser.uid])) {
+                    toggleLoader(false);
+                    return Swal.fire({ icon: 'warning', title: 'Code Already Used', confirmButtonText: 'Close' });
+                }
+                const amount = parseFloat(gift.amount) || 0;
+                if (amount <= 0) {
+                    toggleLoader(false);
+                    return Swal.fire({ icon: 'error', title: 'Invalid Gift Amount', confirmButtonText: 'Close' });
+                }
+
+                await set(ref(db, `gift_codes/${code}/claimedBy/${currentUser.uid}`), true);
+                if (!gift.multiUse) await update(giftRef, { used: true, usedBy: currentUser.uid });
+                await runTransaction(ref(db, 'users/' + currentUser.uid + '/deposit'), cur => (parseFloat(cur) || 0) + amount);
+
+                const tid = push(ref(db, 'transactions/'+currentUser.uid)).key;
+                await set(ref(db, 'transactions/' + currentUser.uid + '/' + tid), { type: 'Gift Code (' + code + ')', amount, status: 'Success', date: new Date().toLocaleString() });
+
+                document.getElementById('gift-code-input').value = '';
+                await refreshBalances();
+                toggleLoader(false);
+                Swal.fire({ icon: 'success', title: 'Gift Redeemed!', text: `৳${amount} ব্যালেন্সে যোগ হয়েছে।`, confirmButtonText: 'Close' });
+            } catch (e) {
+                toggleLoader(false);
+                Swal.fire({ icon: 'error', title: 'Redeem Failed', text: e.message, confirmButtonText: 'Close' });
+            }
+        }
+
         function submitWithdraw() { premium(); }
 
         function switchPayTab(t) {
@@ -1197,7 +1771,7 @@ input,select,textarea{background:#0f1529!important;color:#eef1fb!important;borde
 
         function triggerVerify() { verifyAutoPay(currentPayMethod); }
 
-        const premium = () => Swal.fire({icon:'info', title:'Premium', text:'এই ফিচারটি প্রিমিয়াম ভার্সনে পাওয়া যাবে।'});
+        const premium = () => Swal.fire({icon:'info', title:'Premium', text:'এই ফিচারটি প্রিমিয়াম ভার্সনে পাওয়া যাবে।', confirmButtonText: 'Close'});
         function verifyAutoPay() { premium(); }
 
         function startTimers() {
@@ -1219,9 +1793,13 @@ input,select,textarea{background:#0f1529!important;color:#eef1fb!important;borde
 
         onAuthStateChanged(auth, u => {
             if(u) {
+                if (Swal.isVisible()) Swal.close();
                 currentUser = u;
+                isRegistering = false;
                 document.getElementById('profile-name').innerText = u.displayName || 'User';
                 document.getElementById('profile-email').innerText = u.email;
+                document.getElementById('profile-avatar').src = u.photoURL || DEFAULT_AVATAR;
+                syncUserIdCodeUI();
                 document.getElementById('auth-view').classList.remove('active');
                 document.getElementById('main-content').classList.add('show');
                 document.querySelector('.bottom-nav').classList.remove('hidden');
@@ -1229,10 +1807,20 @@ input,select,textarea{background:#0f1529!important;color:#eef1fb!important;borde
                 calculateJoinedMatches();
                 onValue(ref(db, 'users/'+u.uid), s => {
                     const d = s.val();
-                    if(d) { depositBal = parseFloat(d.deposit) || 0; winningBal = parseFloat(d.winning) || 0; updateBalanceUI(); }
+                    if(d) {
+                        currentUserData = d;
+                        depositBal = parseFloat(d.deposit) || 0;
+                        winningBal = parseFloat(d.winning) || 0;
+                        if (d.username) document.getElementById('profile-name').innerText = d.username;
+                        if (d.avatar) document.getElementById('profile-avatar').src = d.avatar;
+                        if (!d.idCode) update(ref(db, 'users/' + u.uid), { idCode: getUserIdCode(u.uid) });
+                        updateBalanceUI();
+                        syncUserIdCodeUI();
+                    }
                 });
+                renderSentGifts();
             } else {
-                currentUser = null; userJoinedMatches = [];
+                currentUser = null; currentUserData = null; userJoinedMatches = [];
                 document.getElementById('main-content').classList.remove('show');
                 document.querySelector('.bottom-nav').classList.add('hidden');
                 document.getElementById('auth-view').classList.add('active');
@@ -1241,63 +1829,131 @@ input,select,textarea{background:#0f1529!important;color:#eef1fb!important;borde
         });
 
         function toggleAuthMode(mode) {
+            const loginContainer = document.getElementById('login-container');
+            const registerContainer = document.getElementById('register-container');
+            const loginTabs = loginContainer.querySelectorAll('.auth-tab');
+            const regTabs = registerContainer.querySelectorAll('.auth-tab');
+
             if(mode === 'login') {
-                document.getElementById('login-container').style.display = 'flex';
-                document.getElementById('register-container').style.display = 'none';
-                document.querySelectorAll('.auth-tab')[0].classList.add('active'); document.querySelectorAll('.auth-tab')[1].classList.remove('active');
+                loginContainer.style.display = 'flex';
+                registerContainer.style.display = 'none';
+                loginTabs[0].classList.add('active'); loginTabs[1].classList.remove('active');
+                regTabs[0].classList.add('active'); regTabs[1].classList.remove('active');
                 document.getElementById('loginForm').classList.add('active'); document.getElementById('registerForm').classList.remove('active');
             } else {
-                document.getElementById('login-container').style.display = 'none';
-                document.getElementById('register-container').style.display = 'flex';
-                document.querySelectorAll('.auth-tab')[1].classList.add('active'); document.querySelectorAll('.auth-tab')[0].classList.remove('active');
+                loginContainer.style.display = 'none';
+                registerContainer.style.display = 'flex';
+                loginTabs[0].classList.remove('active'); loginTabs[1].classList.add('active');
+                regTabs[0].classList.remove('active'); regTabs[1].classList.add('active');
                 document.getElementById('registerForm').classList.add('active'); document.getElementById('loginForm').classList.remove('active');
             }
         }
 
         function emailLogin() {
-             const e = document.getElementById('login-email').value;
+             const e = document.getElementById('login-email').value.trim();
              const p = document.getElementById('login-pass').value;
-             if(!e || !p) return Swal.fire('Error', 'Fill all fields', 'error');
+             if(!e || !p) return Swal.fire({ icon: 'error', title: 'Fill all fields', confirmButtonText: 'Close' });
+             isRegistering = false;
              toggleLoader(true);
-             signInWithEmailAndPassword(auth, e, p).then(() => toggleLoader(false)).catch(e => { toggleLoader(false); Swal.fire('Error', e.message, 'error'); });
+             signInWithEmailAndPassword(auth, e, p)
+                 .then(() => {
+                     toggleLoader(false);
+                     if (Swal.isVisible()) Swal.close();
+                 })
+                 .catch(err => {
+                     toggleLoader(false);
+                     Swal.fire({ icon: 'error', title: 'Login Failed', text: err.message, confirmButtonText: 'Close' });
+                 });
         }
-        
+
+        async function forgotPassword() {
+            const currentEmail = document.getElementById('login-email').value.trim();
+            const result = await Swal.fire({
+                title: 'Reset Password',
+                input: 'email',
+                inputLabel: 'Enter your registered email address',
+                inputValue: currentEmail,
+                inputPlaceholder: 'your@email.com',
+                showCancelButton: true,
+                confirmButtonText: 'Send Reset Link',
+                cancelButtonText: 'Close',
+                inputValidator: (value) => {
+                    if (!value || !value.trim()) return 'Email address is required';
+                }
+            });
+
+            if (!result.isConfirmed || !result.value) return;
+
+            const email = result.value.trim().toLowerCase();
+            toggleLoader(true);
+            try {
+                await sendPasswordResetEmail(auth, email);
+                toggleLoader(false);
+                Swal.fire({ icon: 'success', title: 'Reset Link Sent', text: 'Check your email inbox or spam folder to reset your password.', confirmButtonText: 'Close' });
+            } catch (err) {
+                toggleLoader(false);
+                let msg = err.message || 'Could not send reset email.';
+                if (err.code === 'auth/user-not-found') msg = 'No account found with this email.';
+                else if (err.code === 'auth/invalid-email') msg = 'Invalid email address.';
+                Swal.fire({ icon: 'error', title: 'Reset Failed', text: msg, confirmButtonText: 'Close' });
+            }
+        }
+
         function emailRegister() {
-             const n = document.getElementById('reg-username').value;
-             const e = document.getElementById('reg-email').value;
-             const ph = document.getElementById('reg-phone').value;
+             if (isRegistering || currentUser) return;
+             const n = document.getElementById('reg-username').value.trim();
+             const e = document.getElementById('reg-email').value.trim().toLowerCase();
+             const ph = document.getElementById('reg-phone').value.trim();
              const p = document.getElementById('reg-pass').value;
-             if(!n || !e || !ph || !p) return Swal.fire('Error', 'Fill all fields', 'error');
+             if(!n || !e || !ph || !p) return Swal.fire({ title: 'Fill all fields', confirmButtonText: 'Close' });
+
+             isRegistering = true;
              toggleLoader(true);
-             createUserWithEmailAndPassword(auth, e, p).then((c)=> {
-                 updateProfile(c.user, {displayName:n});
-                 set(ref(db, 'users/'+c.user.uid), {username:n, email:e, phone:ph, deposit:0, winning:0});
-                 toggleLoader(false);
-             }).catch(e=> { toggleLoader(false); Swal.fire('Error', e.message, 'error'); });
+             createUserWithEmailAndPassword(auth, e, p)
+                 .then(async (c) => {
+                     await updateProfile(c.user, {displayName: n});
+                     await set(ref(db, 'users/'+c.user.uid), {username: n, email: e, phone: ph, idCode: getUserIdCode(c.user.uid), avatar: DEFAULT_AVATAR, deposit: 0, winning: 0});
+                     toggleLoader(false);
+                     isRegistering = false;
+                 })
+                 .catch(err => {
+                     toggleLoader(false);
+                     isRegistering = false;
+                     if (err.code === 'auth/email-already-in-use') {
+                         Swal.fire({ title: 'Already Account Register', confirmButtonText: 'Close' });
+                     } else {
+                         Swal.fire({ title: err.message || 'Error', confirmButtonText: 'Close' });
+                     }
+                 });
         }
-        
-        function handleLogout() { 
-            Swal.fire({ title: 'Logout?', icon: 'warning', showCancelButton: true, confirmButtonText: 'Yes' }).then((result) => {
+
+        function handleLogout() {
+            Swal.fire({ title: 'Logout?', icon: 'warning', showCancelButton: true, confirmButtonText: 'Yes', cancelButtonText: 'Close' }).then((result) => {
                 if (result.isConfirmed) signOut(auth);
             });
         }
 
+        function copyGiftValue(code) {
+            navigator.clipboard.writeText(code).then(() => {
+                Swal.fire({ icon: 'success', title: 'Copied!', timer: 1000, showConfirmButton: false });
+            });
+        }
+
         function copyToClipboard(id) {
-            const text = document.getElementById(id).innerText;
+            const text = document.getElementById(id).value || document.getElementById(id).innerText;
             navigator.clipboard.writeText(text).then(() => {
                 Swal.fire({ icon: 'success', title: 'Copied!', timer: 1000, showConfirmButton: false });
             });
         }
 
-        // FIXED SUPPORT BUTTON
-        function openSupport() { 
+        function openSupport() {
             if(supportLink && supportLink.startsWith('http')) {
-                window.open(supportLink, '_blank'); 
+                window.open(supportLink, '_blank');
             } else {
-                Swal.fire({ icon: 'info', title: 'Support', text: 'Support link is not set by Admin yet.', confirmButtonText: 'OK' });
+                Swal.fire({ icon: 'info', title: 'Support', text: 'Support link is not set by Admin yet.', confirmButtonText: 'Close' });
             }
         }
-        
+
         function loadHistory() {
              const l = document.getElementById('history-list');
              if(!l) return;
@@ -1311,8 +1967,8 @@ input,select,textarea{background:#0f1529!important;color:#eef1fb!important;borde
                          l.innerHTML += `
                          <div class="history-card">
                              <div>
-                                 <div class="hc-title">${t.type || "Transaction"}</div>
-                                 <div class="hc-date">${t.date}</div>
+                                 <div class="hc-title">${escapeHtml(t.type || "Transaction")}</div>
+                                 <div class="hc-date">${escapeHtml(t.date || "")}</div>
                              </div>
                              <div class="hc-amount">৳${t.amount || 0}</div>
                          </div>`;
@@ -1320,7 +1976,6 @@ input,select,textarea{background:#0f1529!important;color:#eef1fb!important;borde
                  } else l.innerHTML = "<div class='empty-msg'>No Transactions</div>";
              });
         }
-
     </script>
 </body>
 </html>
